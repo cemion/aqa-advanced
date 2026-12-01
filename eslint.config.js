@@ -4,7 +4,15 @@ const prettierRecommended = require('eslint-plugin-prettier/recommended');
 
 module.exports = [
   {
-    ignores: ['node_modules/', '.idea/', 'coverage/', 'dist/'],
+    ignores: [
+      'node_modules/',
+      '.idea/',
+      'coverage/',
+      'dist/',
+      'cypress/screenshots/',
+      'cypress/videos/',
+      'cypress/downloads/',
+    ],
   },
   js.configs.recommended,
   {
@@ -34,12 +42,25 @@ module.exports = [
     },
   },
   {
+    files: ['cypress/**/*.js'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: {
+        ...globals.browser,
+        ...globals.mocha,
+        cy: 'readonly',
+        Cypress: 'readonly',
+        expect: 'readonly',
+        assert: 'readonly',
+      },
+    },
+  },
+  {
     files: ['**/*.mjs'],
     languageOptions: {
       sourceType: 'module',
     },
   },
-  // Must stay last: runs Prettier as an ESLint rule and turns off
-  // stylistic rules that would conflict with Prettier.
+
   prettierRecommended,
 ];

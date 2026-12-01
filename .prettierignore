@@ -3,3 +3,8 @@ node_modules/
 coverage/
 dist/
 package-lock.json
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+cypress/fixtures/profile.json
+cypress/fixtures/users.json

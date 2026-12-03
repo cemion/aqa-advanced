@@ -1,1 +1,27 @@
+# IDE
 .idea/
+.vscode/
+
+# Dependencies
+node_modules/
+
+# Cypress artifacts
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+cypress/reports/
+
+# Test coverage
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Files written by example specs at runtime
+cypress/fixtures/profile.json
+cypress/fixtures/users.json

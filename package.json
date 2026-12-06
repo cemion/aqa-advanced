@@ -1,0 +1,19 @@
+{
+  "name": "aqa-advanced",
+  "version": "1.0.0",
+  "description": "AQA Advanced homework",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cemion/aqa-advanced.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^16.5.0"
+  }
+}

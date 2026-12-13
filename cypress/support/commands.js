@@ -39,3 +39,31 @@ Cypress.Commands.add('shouldBeValid', { prevSubject: 'element' }, (subject) => {
   cy.wrap(subject).parent().find('.invalid-feedback').should('not.exist');
   return cy.wrap(subject);
 });
+
+// Log in through the UI with the user from the active config; the session is cached between tests.
+Cypress.Commands.add('login', () => {
+  cy.env(['userEmail', 'userPassword'], { log: false }).then(({ userEmail, userPassword }) => {
+    cy.session(
+      [Cypress.config('baseUrl'), userEmail],
+      () => {
+        cy.visitWithAuth('/');
+        cy.contains('button', 'Sign In').click();
+        cy.get('#signinEmail').type(userEmail);
+        cy.get('#signinPassword').type(userPassword, { log: false });
+        cy.contains('.modal-footer button', 'Login').click();
+        cy.location('pathname').should('eq', '/panel/garage');
+      },
+      { cacheAcrossSpecs: true },
+    );
+  });
+});
+
+// Remove every car of the logged-in user so each test starts with an empty garage.
+Cypress.Commands.add('deleteAllCars', () => {
+  cy.env(['authUser', 'authPassword'], { log: false }).then(({ authUser, authPassword }) => {
+    const auth = { username: authUser, password: authPassword };
+    cy.request({ url: '/api/cars', auth }).then(({ body }) => {
+      body.data.forEach(({ id }) => cy.request({ method: 'DELETE', url: `/api/cars/${id}`, auth }));
+    });
+  });
+});

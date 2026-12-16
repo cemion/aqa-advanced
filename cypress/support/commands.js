@@ -12,7 +12,6 @@ Cypress.Commands.add('openRegistrationForm', () => {
   cy.get('.modal-content').should('be.visible');
 });
 
-// Type a value (or leave empty) and blur the field so that validation fires.
 Cypress.Commands.add('fillAndBlur', { prevSubject: 'element' }, (subject, value) => {
   cy.wrap(subject).clear();
   if (value) {
@@ -21,7 +20,6 @@ Cypress.Commands.add('fillAndBlur', { prevSubject: 'element' }, (subject, value)
   return cy.wrap(subject).blur();
 });
 
-// Assert the field is marked invalid: error text + red border.
 Cypress.Commands.add('shouldHaveError', { prevSubject: 'element' }, (subject, message) => {
   cy.wrap(subject)
     .should('have.class', 'is-invalid')
@@ -40,7 +38,6 @@ Cypress.Commands.add('shouldBeValid', { prevSubject: 'element' }, (subject) => {
   return cy.wrap(subject);
 });
 
-// Log in through the UI with the user from the active config; the session is cached between tests.
 Cypress.Commands.add('login', () => {
   cy.env(['userEmail', 'userPassword'], { log: false }).then(({ userEmail, userPassword }) => {
     cy.session(
@@ -58,12 +55,32 @@ Cypress.Commands.add('login', () => {
   });
 });
 
-// Remove every car of the logged-in user so each test starts with an empty garage.
+Cypress.Commands.add('apiRequest', (method, url, body) => {
+  cy.env(['authUser', 'authPassword'], { log: false }).then(({ authUser, authPassword }) =>
+    cy.request({
+      method,
+      url: `/api${url}`,
+      body,
+      auth: { username: authUser, password: authPassword },
+      failOnStatusCode: false,
+    }),
+  );
+});
+
+Cypress.Commands.add('apiLogin', () => {
+  cy.env(['userEmail', 'userPassword'], { log: false }).then(({ userEmail, userPassword }) => {
+    cy.apiRequest('POST', '/auth/signin', { email: userEmail, password: userPassword, remember: false })
+      .its('status')
+      .should('eq', 200);
+  });
+});
+
+Cypress.Commands.add('deleteCar', (id) => {
+  cy.apiRequest('DELETE', `/cars/${id}`).its('status').should('eq', 200);
+});
+
 Cypress.Commands.add('deleteAllCars', () => {
-  cy.env(['authUser', 'authPassword'], { log: false }).then(({ authUser, authPassword }) => {
-    const auth = { username: authUser, password: authPassword };
-    cy.request({ url: '/api/cars', auth }).then(({ body }) => {
-      body.data.forEach(({ id }) => cy.request({ method: 'DELETE', url: `/api/cars/${id}`, auth }));
-    });
+  cy.apiRequest('GET', '/cars').then(({ body }) => {
+    body.data.forEach(({ id }) => cy.deleteCar(id));
   });
 });

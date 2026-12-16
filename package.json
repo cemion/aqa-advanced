@@ -10,6 +10,7 @@
     "cy:open:qauto2": "cypress open --config-file cypress/config/qauto2.config.js",
     "test:qauto": "cypress run --config-file cypress/config/qauto.config.js --spec cypress/e2e/garage-expenses.cy.js",
     "test:qauto2": "cypress run --config-file cypress/config/qauto2.config.js --spec cypress/e2e/garage-expenses.cy.js",
+    "test:api": "cypress run --config-file cypress/config/qauto.config.js --spec \"cypress/e2e/hw22/*.cy.js\"",
     "report:merge": "mochawesome-merge \"cypress/reports/mochawesome/*.json\" -o cypress/reports/report.json",
     "report:generate": "marge cypress/reports/report.json -f report -o cypress/reports/html",
     "report": "npm run report:merge && npm run report:generate"
